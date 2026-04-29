@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NPS 360 · Guia de Implementação — 2 Semanas</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0D0D0F;
+    --surface: #141416;
+    --surface2: #1C1C20;
+    --border: #2A2A30;
+    --accent: #FF4D6D;
+    --accent2: #FF8FA3;
+    --green: #22C55E;
+    --yellow: #FBBF24;
+    --blue: #60A5FA;
+    --muted: #6B6B80;
+    --text: #E8E8F0;
+    --text2: #A0A0B8;
+    --font-head: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(13,13,15,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .header-brand {
+    font-family: var(--font-head);
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    color: var(--text);
+  }
+  .header-brand span { color: var(--accent); }
+
+  .progress-bar-wrap {
+    flex: 1;
+    max-width: 320px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .progress-track {
+    flex: 1;
+    height: 4px;
+    background: var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 99px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+  .progress-label {
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 80px 32px 60px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(255,77,109,0.1);
+    border: 1px solid rgba(255,77,109,0.2);
+    padding: 5px 12px;
+    border-radius: 99px;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 {
+    font-family: var(--font-head);
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    letter-spacing: -0.02em;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .hero p {
+    font-size: 17px;
+    color: var(--text2);
+    max-width: 600px;
+    line-height: 1.75;
+    margin-bottom: 32px;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .stat-num {
+    font-family: var(--font-head);
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* ── HOW TO USE ── */
+  .how-to {
+    max-width: 860px;
+    margin: 0 auto 48px;
+    padding: 0 32px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .how-to-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text2);
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    border-radius: 8px;
+  }
+  .how-to-item .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── MAIN LAYOUT ── */
+  .layout {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 32px 120px;
+  }
+
+  /* ── SEMANA HEADER ── */
+  .week-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 48px 0 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .week-badge {
+    font-family: var(--font-head);
+    font-weight: 800;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 99px;
+    flex-shrink: 0;
+  }
+  .week-badge.s1 { background: rgba(96,165,250,0.15); color: var(--blue); border: 1px solid rgba(96,165,250,0.25); }
+  .week-badge.s2 { background: rgba(34,197,94,0.15); color: var(--green); border: 1px solid rgba(34,197,94,0.25); }
+  .week-title {
+    font-family: var(--font-head);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .week-subtitle { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+  /* ── DAY CARD ── */
+  .day-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .day-card:hover { border-color: #3A3A45; }
+  .day-card.completed { border-color: rgba(34,197,94,0.3); }
+  .day-card.completed .day-header { background: rgba(34,197,94,0.04); }
+
+  .day-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 22px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s;
+  }
+  .day-header:hover { background: var(--surface2); }
+
+  .day-num {
+    font-family: var(--font-head);
+    font-weight: 800;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    min-width: 48px;
+  }
+
+  .day-icon {
+    width: 38px; height: 38px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .day-info { flex: 1 }
+  .day-title {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--text);
+    line-height: 1.3;
+  }
+  .day-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  .day-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .day-check-count {
+    font-size: 11px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .chevron {
+    color: var(--muted);
+    font-size: 12px;
+    transition: transform 0.25s;
+  }
+  .day-card.open .chevron { transform: rotate(180deg); }
+
+  /* ── DAY BODY ── */
+  .day-body {
+    display: none;
+    padding: 0 22px 22px;
+    border-top: 1px solid var(--border);
+  }
+  .day-card.open .day-body { display: block; }
+
+  .day-context {
+    background: var(--surface2);
+    border-left: 3px solid var(--blue);
+    padding: 12px 16px;
+    border-radius: 0 8px 8px 0;
+    margin: 16px 0;
+    font-size: 13.5px;
+    color: var(--text2);
+    line-height: 1.65;
+  }
+  .day-context strong { color: var(--text); }
+
+  /* ── TASK ITEM ── */
+  .task-list { margin-top: 16px; display: flex; flex-direction: column; gap: 8px; }
+
+  .task-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .task-item:hover { border-color: #3A3A45; background: #1E1E24; }
+  .task-item.done {
+    opacity: 0.55;
+    border-color: rgba(34,197,94,0.2);
+    background: rgba(34,197,94,0.04);
+  }
+  .task-item.done .task-text { text-decoration: line-through; color: var(--muted); }
+
+  .task-checkbox {
+    width: 20px; height: 20px;
+    border: 2px solid var(--border);
+    border-radius: 5px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+    font-size: 11px;
+    color: transparent;
+  }
+  .task-item.done .task-checkbox {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff;
+  }
+
+  .task-content { flex: 1 }
+  .task-text { font-size: 14px; color: var(--text); line-height: 1.5; }
+  .task-hint {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+
+  .task-tag {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 99px;
+    flex-shrink: 0;
+    align-self: flex-start;
+    margin-top: 2px;
+  }
+  .tag-sheets { background: rgba(34,197,94,0.12); color: var(--green); }
+  .tag-indecx { background: rgba(96,165,250,0.12); color: var(--blue); }
+  .tag-make { background: rgba(251,191,36,0.12); color: var(--yellow); }
+  .tag-looker { background: rgba(255,77,109,0.12); color: var(--accent); }
+  .tag-claude { background: rgba(167,139,250,0.12); color: #A78BFA; }
+
+  /* ── ALERT BOX ── */
+  .alert {
+    display: flex;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin-top: 14px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .alert-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .alert.warn { background: rgba(251,191,36,0.08); border: 1px solid rgba(251,191,36,0.2); color: #FDE68A; }
+  .alert.info { background: rgba(96,165,250,0.08); border: 1px solid rgba(96,165,250,0.2); color: #BFDBFE; }
+  .alert.success { background: rgba(34,197,94,0.08); border: 1px solid rgba(34,197,94,0.2); color: #BBF7D0; }
+  .alert.danger { background: rgba(255,77,109,0.08); border: 1px solid rgba(255,77,109,0.2); color: #FECDD3; }
+
+  /* ── CODE BLOCK ── */
+  .code-block {
+    background: #0A0A0C;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-top: 12px;
+    font-family: 'Courier New', monospace;
+    font-size: 12.5px;
+    color: #98D1A3;
+    line-height: 1.7;
+    overflow-x: auto;
+    white-space: pre;
+  }
+  .code-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-top: 12px;
+    margin-bottom: 4px;
+  }
+
+  /* ── LINK ── */
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* ── COMPLETE BANNER ── */
+  .complete-banner {
+    display: none;
+    background: linear-gradient(135deg, rgba(34,197,94,0.15), rgba(34,197,94,0.05));
+    border: 1px solid rgba(34,197,94,0.3);
+    border-radius: 16px;
+    padding: 32px;
+    text-align: center;
+    margin-top: 48px;
+  }
+  .complete-banner.visible { display: block; }
+  .complete-banner h2 {
+    font-family: var(--font-head);
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--green);
+    margin-bottom: 8px;
+  }
+  .complete-banner p { color: var(--text2); font-size: 15px; }
+
+  /* ── SEPARATOR ── */
+  .section-sep {
+    border: none;
+    border-top: 1px dashed var(--border);
+    margin: 32px 0;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+
+  @media (max-width: 600px) {
+    header { padding: 12px 16px; }
+    .hero, .layout, .how-to { padding-left: 16px; padding-right: 16px; }
+    .hero { padding-top: 48px; }
+    .day-num { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-brand">NPS <span>360</span> · Mandic</div>
+  <div class="progress-bar-wrap">
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-label" id="progressLabel">0 / 0</div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-tag">🗓 Plano de 2 semanas</div>
+  <h1>Do zero ao<br><em>painel funcionando</em></h1>
+  <p>Esse guia foi feito para quem não tem experiência técnica. Cada passo explica o que fazer, por quê, e exatamente onde clicar. Marque cada tarefa conforme for concluindo.</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">10</div><div class="stat-label">dias úteis</div></div>
+    <div class="stat"><div class="stat-num">5</div><div class="stat-label">ferramentas</div></div>
+    <div class="stat"><div class="stat-num">R$0</div><div class="stat-label">custo inicial</div></div>
+    <div class="stat"><div class="stat-num">~2h</div><div class="stat-label">por dia</div></div>
+  </div>
+</div>
+
+<div class="how-to">
+  <div class="how-to-item"><div class="dot" style="background:var(--text2)"></div> Clique no dia para abrir</div>
+  <div class="how-to-item"><div class="dot" style="background:var(--green)"></div> Clique na tarefa para marcar como feito</div>
+  <div class="how-to-item"><div class="dot" style="background:var(--blue)"></div> Caixas azuis = dicas importantes</div>
+  <div class="how-to-item"><div class="dot" style="background:var(--yellow)"></div> Caixas amarelas = atenção</div>
+</div>
+
+<div class="layout">
+
+  <!-- ═══════════════ SEMANA 1 ═══════════════ -->
+  <div class="week-header">
+    <div class="week-badge s1">Semana 1</div>
+    <div>
+      <div class="week-title">Preparar a Base</div>
+      <div class="week-subtitle">Planilha, API e primeiras automações</div>
+    </div>
+  </div>
+
+  <!-- DIA 1 -->
+  <div class="day-card" id="day1">
+    <div class="day-header" onclick="toggleDay('day1')">
+      <div class="day-num">Dia 1</div>
+      <div class="day-icon" style="background:rgba(34,197,94,0.12); font-size:20px;">📋</div>
+      <div class="day-info">
+        <div class="day-title">Criar a planilha mestre no Google Sheets</div>
+        <div class="day-meta">Segunda-feira · ~2h · Sheets</div>
+      </div>
+      <div class="day-status">
+        <div class="day-check-count" id="day1-count"></div>
+        <div class="chevron">▼</div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="day-context">
+        <strong>Por que começa aqui?</strong> A planilha é o coração de tudo. É onde os dados do INDECX vão parar, de onde o painel vai ler, e o que vai existir para sempre — mesmo que a Mandic um dia troque o INDECX por outro sistema. Antes de qualquer automação, a casa precisa estar arrumada.
+      </div>
+      <div class="task-list">
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Abra o Google Drive (drive.google.com) e crie uma nova Planilha Google</div>
+            <div class="task-hint">Clique em "+ Novo" → "Planilhas Google". Nomeie como: <strong>NPS360_BancoMestre</strong></div>
+          </div>
+          <div class="task-tag tag-sheets">Sheets</div>
+        </div>
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Renomeie a primeira aba para "RESPOSTAS"</div>
+            <div class="task-hint">Clique duas vezes na aba "Página1" lá embaixo e digita RESPOSTAS</div>
+          </div>
+          <div class="task-tag tag-sheets">Sheets</div>
+        </div>
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Na linha 1, crie os cabeçalhos das colunas na aba RESPOSTAS</div>
+            <div class="task-hint">Cole esses nomes, um em cada célula de A1 até U1:</div>
+          </div>
+          <div class="task-tag tag-sheets">Sheets</div>
+        </div>
+      </div>
+      <div class="code-label">Copie e cole na célula A1 (os outros vão preencher automaticamente para a direita)</div>
+      <div class="code-block">id_resposta	data_resposta	email_aluno	nome_aluno	nota_nps	categoria_nps	feedback_texto	unidade	curso	coordenador	professor	periodo	id_acao_indecx	ciclo	motivo_ia	recuperabilidade_ia	recorrencia_ia	status_tratativa	responsavel_tratativa	alerta_enviado	data_ingestao</div>
+      <div class="task-list">
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Na célula F2, cole a fórmula que classifica automaticamente se é Promotor, Neutro ou Detrator</div>
+            <div class="task-hint">Selecione F2, cole a fórmula abaixo e aperte Enter</div>
+          </div>
+          <div class="task-tag tag-sheets">Sheets</div>
+        </div>
+      </div>
+      <div class="code-label">Fórmula para célula F2</div>
+      <div class="code-block">=SE(E2>=9,"Promotor",SE(E2>=7,"Neutro","Detrator"))</div>
+      <div class="task-list">
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Crie a segunda aba chamada "ALUNOS" e a terceira chamada "CICLOS"</div>
+            <div class="task-hint">Clique no "+" lá embaixo para criar novas abas. Cada uma serve para guardar o histórico de cada aluno e o resumo de cada ciclo de pesquisa.</div>
+          </div>
+          <div class="task-tag tag-sheets">Sheets</div>
+        </div>
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Crie a quarta aba chamada "RESPONSAVEIS" com duas colunas: unidade e email_coordenador</div>
+            <div class="task-hint">Preencha cada linha com o nome de uma unidade e o email do coordenador responsável. Exemplo: "Unidade Centro" | "carol@mandic.com.br". O Make vai usar essa aba para saber para quem enviar o alerta.</div>
+          </div>
+          <div class="task-tag tag-sheets">Sheets</div>
+        </div>
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Salve o link da planilha em algum lugar fácil de acessar</div>
+            <div class="task-hint">Você vai precisar desse link várias vezes nos próximos dias.</div>
+          </div>
+          <div class="task-tag tag-sheets">Sheets</div>
+        </div>
+      </div>
+      <div class="alert success">
+        <div class="alert-icon">✅</div>
+        <div><strong>Dia 1 concluído quando:</strong> Você tem uma planilha com 4 abas, cabeçalhos na aba RESPOSTAS, e a aba RESPONSAVEIS preenchida com as unidades e emails.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIA 2 -->
+  <div class="day-card" id="day2">
+    <div class="day-header" onclick="toggleDay('day2')">
+      <div class="day-num">Dia 2</div>
+      <div class="day-icon" style="background:rgba(96,165,250,0.12);">🔑</div>
+      <div class="day-info">
+        <div class="day-title">Buscar as credenciais do INDECX</div>
+        <div class="day-meta">Terça-feira · ~1h · INDECX</div>
+      </div>
+      <div class="day-status">
+        <div class="day-check-count" id="day2-count"></div>
+        <div class="chevron">▼</div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="day-context">
+        <strong>O que é isso?</strong> O INDECX tem uma "chave de acesso" (chamada company-key) que funciona como uma senha para que outras ferramentas possam puxar os dados de lá. Você precisa dessa chave para conectar o Make.com ao INDECX. Também precisa anotar o código de cada pesquisa que quer monitorar.
+      </div>
+      <div class="task-list">
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Entre no INDECX (app-indecx.com) com sua conta de administrador</div>
+          </div>
+          <div class="task-tag tag-indecx">INDECX</div>
+        </div>
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Vá em Configurações → Dados da Conta e copie a company-key</div>
+            <div class="task-hint">Parece algo assim: $2b$10$BLV4CJAYKSTkk... — é um código longo. Guarde num lugar seguro (pode ser no próprio Sheets numa aba "CONFIGURACOES" com acesso restrito).</div>
+          </div>
+          <div class="task-tag tag-indecx">INDECX</div>
+        </div>
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Vá em Ações e anote o "controlId" de cada pesquisa ativa</div>
+            <div class="task-hint">O controlId é um código curto como "5Q0WB7". Cada pesquisa (NPS, CSAT, etc.) tem um. Anote todos que quer monitorar — são eles que você vai dizer pro Make "puxe dados desta pesquisa".</div>
+          </div>
+          <div class="task-tag tag-indecx">INDECX</div>
+        </div>
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Confirme os nomes exatos dos indicadores cadastrados em cada pesquisa</div>
+            <div class="task-hint">Entre em uma ação e veja os "Indicadores" configurados. Os nomes precisam ser exatamente iguais aos que você colocou no cabeçalho do Sheets (Unidade, Curso, Coordenador, Professor, Período). Se estiver diferente, padronize agora no INDECX.</div>
+          </div>
+          <div class="task-tag tag-indecx">INDECX</div>
+        </div>
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Guarde tudo isso num documento ou aba segura</div>
+            <div class="task-hint">company-key, lista de controlIds com nome de cada pesquisa, e lista dos indicadores. Você vai precisar disso amanhã.</div>
+          </div>
+          <div class="task-tag tag-indecx">INDECX</div>
+        </div>
+      </div>
+      <div class="alert warn">
+        <div class="alert-icon">⚠️</div>
+        <div><strong>Não compartilhe a company-key por email ou WhatsApp.</strong> Ela dá acesso total à conta do INDECX. Guarde só no Sheets com acesso restrito ou num gerenciador de senhas.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIA 3 -->
+  <div class="day-card" id="day3">
+    <div class="day-header" onclick="toggleDay('day3')">
+      <div class="day-num">Dia 3</div>
+      <div class="day-icon" style="background:rgba(251,191,36,0.12);">⚙️</div>
+      <div class="day-info">
+        <div class="day-title">Criar conta no Make.com e primeira automação</div>
+        <div class="day-meta">Quarta-feira · ~3h · Make.com</div>
+      </div>
+      <div class="day-status">
+        <div class="day-check-count" id="day3-count"></div>
+        <div class="chevron">▼</div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="day-context">
+        <strong>O Make é o "operário" do sistema.</strong> Ele fica rodando em segundo plano, a cada 1 hora vai até o INDECX, busca as respostas novas, e cola na sua planilha — tudo automático, sem você precisar fazer nada. Pense nele como um assistente que nunca dorme.
+      </div>
+      <div class="task-list">
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Crie sua conta gratuita em make.com</div>
+            <div class="task-hint">Clique em "Get started free" → use o email corporativo da Mandic. O plano Free dá 1.000 operações por mês — suficiente para o MVP.</div>
+          </div>
+          <div class="task-tag tag-make">Make</div>
+        </div>
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Clique em "+ Create a new scenario" para criar o primeiro fluxo</div>
+            <div class="task-hint">Um "cenário" no Make é como uma receita: faça isso, depois aquilo, depois isso. Você vai criar o cenário que pega dados do INDECX e joga no Sheets.</div>
+          </div>
+          <div class="task-tag tag-make">Make</div>
+        </div>
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Adicione o primeiro módulo: clique no "+" grande no centro → busque por "HTTP" → escolha "Make a request"</div>
+            <div class="task-hint">Esse módulo é o que vai "ligar" para a API do INDECX. Configure assim:<br>• URL: https://indecx.com/v3/integrations/authorization/token<br>• Method: GET<br>• Em Headers, adicione: Name = company-key | Value = [sua chave do dia 2]</div>
+          </div>
+          <div class="task-tag tag-make">Make</div>
+        </div>
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Clique em "Run once" para testar — deve aparecer um JSON com "authToken"</div>
+            <div class="task-hint">Se aparecer uma caixa verde com dados, funcionou! Se aparecer erro vermelho, confira se a company-key foi copiada corretamente (sem espaços).</div>
+          </div>
+          <div class="task-tag tag-make">Make</div>
+        </div>
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Adicione o segundo módulo HTTP para buscar as respostas do INDECX</div>
+            <div class="task-hint">Clique no "+" após o primeiro módulo → HTTP → Make a request. Configure:<br>• URL: https://indecx.com/v3/integrations/answers-info/all<br>• Method: GET<br>• Headers: Authorization = Bearer {{1.authToken}} (o Make preenche automaticamente com o token do passo anterior)<br>• Query Parameters: limit = 100 | dateType = createdAt</div>
+          </div>
+          <div class="task-tag tag-make">Make</div>
+        </div>
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Configure as datas de busca para pegar só respostas das últimas 2 horas</div>
+            <div class="task-hint">Ainda nas Query Parameters do segundo módulo, adicione:<br>• startDate = {{formatDate(addHours(now; -2); "MM-DD-YYYY")}}<br>• endDate = {{formatDate(now; "MM-DD-YYYY")}}<br>Isso garante que o Make só busca respostas recentes, não tudo de sempre.</div>
+          </div>
+          <div class="task-tag tag-make">Make</div>
+        </div>
+      </div>
+      <div class="alert warn">
+        <div class="alert-icon">⚠️</div>
+        <div><strong>Não feche o Make sem salvar!</strong> Clique no ícone de disquete (💾) no topo esquerdo ou use Ctrl+S para salvar o cenário antes de sair.</div>
+      </div>
+      <div class="alert info">
+        <div class="alert-icon">💡</div>
+        <div><strong>Ficou confuso com as fórmulas de data?</strong> Não se preocupe por enquanto — no Dia 4 vamos terminar o cenário completo e testar tudo junto. Por hoje, só chegue até o ponto onde os dois módulos HTTP estão criados e o segundo retorna dados do INDECX.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIA 4 -->
+  <div class="day-card" id="day4">
+    <div class="day-header" onclick="toggleDay('day4')">
+      <div class="day-num">Dia 4</div>
+      <div class="day-icon" style="background:rgba(34,197,94,0.12);">🔗</div>
+      <div class="day-info">
+        <div class="day-title">Conectar o Make ao Google Sheets</div>
+        <div class="day-meta">Quinta-feira · ~2h · Make + Sheets</div>
+      </div>
+      <div class="day-status">
+        <div class="day-check-count" id="day4-count"></div>
+        <div class="chevron">▼</div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="day-context">
+        <strong>Hoje você fecha o loop principal.</strong> Os dados saem do INDECX, passam pelo Make, e chegam na planilha. Quando esse passo estiver funcionando, você já tem o sistema de base operando — mesmo que ainda não tenha o painel ou os alertas.
+      </div>
+      <div class="task-list">
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Abra o cenário que você criou no Dia 3 no Make.com</div>
+          </div>
+          <div class="task-tag tag-make">Make</div>
+        </div>
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Adicione um módulo "JSON → Parse JSON" após o segundo HTTP</div>
+            <div class="task-hint">Ele "lê" a resposta do INDECX e transforma num formato que o Make entende. Em "JSON string", selecione o resultado do módulo anterior (o campo "data").</div>
+          </div>
+          <div class="task-tag tag-make">Make</div>
+        </div>
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Adicione um módulo "Flow Control → Iterator"</div>
+            <div class="task-hint">O Iterator pega a lista de respostas e processa uma de cada vez. Em "Array", selecione o campo "answers" do módulo Parse JSON. Isso faz o Make repetir os próximos passos para cada resposta individualmente.</div>
+          </div>
+          <div class="task-tag tag-make">Make</div>
+        </div>
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Adicione o módulo "Google Sheets → Add a Row"</div>
+            <div class="task-hint">O Make vai pedir para conectar sua conta Google — clique em "Add" e faça login com a conta do Google Drive onde está a planilha. Selecione a planilha NPS360_BancoMestre e a aba RESPOSTAS.</div>
+          </div>
+          <div class="task-tag tag-sheets">Sheets</div>
+        </div>
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Mapeie os campos: clique em cada coluna do Sheets e selecione o campo correspondente do INDECX</div>
+            <div class="task-hint">
+              Mapeamento principal:<br>
+              • id_resposta → selecione "_id" no menu<br>
+              • data_resposta → selecione "answerDate"<br>
+              • email_aluno → selecione "email"<br>
+              • nome_aluno → selecione "name"<br>
+              • nota_nps → selecione "review"<br>
+              • feedback_texto → selecione "feedback"<br>
+              • status_tratativa → selecione "treatments.status"<br>
+              • data_ingestao → selecione a função "now" do Make
+            </div>
+          </div>
+          <div class="task-tag tag-sheets">Sheets</div>
+        </div>
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Teste o cenário completo clicando em "Run once"</div>
+            <div class="task-hint">Se tudo correr bem, você verá linhas aparecendo na aba RESPOSTAS da planilha com dados reais do INDECX. Esse é o momento "eureka".</div>
+          </div>
+          <div class="task-tag tag-make">Make</div>
+        </div>
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Configure o agendamento: clique no relógio → "Every 1 hour" → salve e ative com o toggle</div>
+            <div class="task-hint">A partir de agora, o Make vai rodar sozinho de hora em hora. Você não precisa fazer mais nada — os dados chegam automaticamente.</div>
+          </div>
+          <div class="task-tag tag-make">Make</div>
+        </div>
+      </div>
+      <div class="alert success">
+        <div class="alert-icon">🎉</div>
+        <div><strong>Marco importante!</strong> Com o Dia 4 concluído, você tem um sistema real rodando. Dados saindo do INDECX e chegando no Sheets automaticamente. O resto é construir as camadas de inteligência em cima disso.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIA 5 -->
+  <div class="day-card" id="day5">
+    <div class="day-header" onclick="toggleDay('day5')">
+      <div class="day-num">Dia 5</div>
+      <div class="day-icon" style="background:rgba(255,77,109,0.12);">🚨</div>
+      <div class="day-info">
+        <div class="day-title">Criar o alerta automático de detrator</div>
+        <div class="day-meta">Sexta-feira · ~2h · Make + Claude API</div>
+      </div>
+      <div class="day-status">
+        <div class="day-check-count" id="day5-count"></div>
+        <div class="chevron">▼</div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="day-context">
+        <strong>Hoje o sistema fica inteligente.</strong> Toda vez que alguém responder com nota 0 a 6, o Make vai perceber, pedir para a IA da Anthropic classificar o motivo, e enviar um email de alerta para o coordenador responsável — tudo automático, em menos de 1 hora após a resposta.
+      </div>
+      <div class="task-list">
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Crie uma conta no console.anthropic.com para obter a chave da Claude API</div>
+            <div class="task-hint">Acesse console.anthropic.com → crie conta → vá em "API Keys" → clique em "Create Key". Guarde essa chave da mesma forma que guardou a do INDECX.</div>
+          </div>
+          <div class="task-tag tag-claude">Claude</div>
+        </div>
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Adicione créditos na conta da Anthropic (mínimo $5 é suficiente para o MVP)</div>
+            <div class="task-hint">Vá em "Billing" no console. Cada classificação de detrator custa menos de R$0,10. Com $5 você tem classificações para centenas de detratores.</div>
+          </div>
+          <div class="task-tag tag-claude">Claude</div>
+        </div>
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Abra o cenário do Dia 4 no Make e adicione um Router após o módulo Iterator</div>
+            <div class="task-hint">O Router é uma bifurcação: se a nota for 6 ou menos, faz uma coisa. Se for 7 ou mais, faz outra. Clique no "+" → "Flow Control" → "Router".</div>
+          </div>
+          <div class="task-tag tag-make">Make</div>
+        </div>
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Configure a condição do Router: nota_nps menor ou igual a 6</div>
+            <div class="task-hint">Clique na seta do Router → "Set up a filter" → em Condition, selecione o campo "review" do Iterator → escolha "Less than or equal to" → valor "6".</div>
+          </div>
+          <div class="task-tag tag-make">Make</div>
+        </div>
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">No caminho do detrator, adicione um módulo HTTP para chamar a Claude API</div>
+            <div class="task-hint">
+              Configure assim:<br>
+              • URL: https://api.anthropic.com/v1/messages<br>
+              • Method: POST<br>
+              • Headers:<br>
+              &nbsp;&nbsp;x-api-key: [sua chave da Anthropic]<br>
+              &nbsp;&nbsp;anthropic-version: 2023-06-01<br>
+              &nbsp;&nbsp;content-type: application/json
+            </div>
+          </div>
+          <div class="task-tag tag-claude">Claude</div>
+        </div>
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Cole o body do pedido para a Claude API</div>
+            <div class="task-hint">Em "Body", cole o JSON abaixo e substitua {{review}} e {{feedback}} pelos campos reais do Iterator:</div>
+          </div>
+          <div class="task-tag tag-claude">Claude</div>
+        </div>
+      </div>
+      <div class="code-label">Body para a Claude API (cole em Request content)</div>
+      <div class="code-block">{
+  "model": "claude-sonnet-4-20250514",
+  "max_tokens": 300,
+  "messages": [{
+    "role": "user",
+    "content": "Classifique este feedback de aluno detrator (nota {{review}}/10). Responda SOMENTE com JSON, sem texto extra: {\"motivo\": \"uma das opções: Atendimento / Conteudo / Infraestrutura / Professor / Administrativo / Outro\", \"recuperabilidade\": \"Alta ou Media ou Baixa\", \"acao_recomendada\": \"uma frase curta do que fazer\"}. Feedback do aluno: {{feedback}}"
+  }]
+}</div>
+      <div class="task-list">
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Adicione um módulo "JSON → Parse JSON" para ler a resposta da Claude</div>
+            <div class="task-hint">A Claude vai responder com um JSON contendo motivo, recuperabilidade e acao_recomendada. O Parse JSON vai deixar esses campos disponíveis para os próximos módulos.</div>
+          </div>
+          <div class="task-tag tag-make">Make</div>
+        </div>
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Adicione um módulo "Gmail → Send an Email" para enviar o alerta</div>
+            <div class="task-hint">
+              Configure o email de alerta:<br>
+              • To: busque na aba RESPONSAVEIS do Sheets pelo email do coordenador da unidade<br>
+              • Subject: 🚨 Detrator — {{nome_aluno}} · {{unidade}} · Nota {{review}}<br>
+              • Body: Monte um email simples com: nome, nota, unidade, curso, feedback, motivo classificado pela IA, e ação recomendada
+            </div>
+          </div>
+          <div class="task-tag tag-make">Make</div>
+        </div>
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Teste com um detrator real: rode o cenário e verifique se o email chegou</div>
+            <div class="task-hint">Se não tiver detrator recente no INDECX, você pode criar manualmente uma linha de teste no Sheets com nota 5 e disparar o Make manualmente.</div>
+          </div>
+          <div class="task-tag tag-make">Make</div>
+        </div>
+      </div>
+      <div class="alert success">
+        <div class="alert-icon">🎉</div>
+        <div><strong>Semana 1 concluída!</strong> Você tem dados chegando automaticamente do INDECX, sendo salvos no Sheets, e alertas saindo por email quando um detrator responde. Isso já é mais do que a maioria das empresas tem.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ SEMANA 2 ═══════════════ -->
+  <div class="week-header">
+    <div class="week-badge s2">Semana 2</div>
+    <div>
+      <div class="week-title">Painel, Email Diário e Ajustes Finais</div>
+      <div class="week-subtitle">Tornar tudo visível e operacional para o time</div>
+    </div>
+  </div>
+
+  <!-- DIA 6 -->
+  <div class="day-card" id="day6">
+    <div class="day-header" onclick="toggleDay('day6')">
+      <div class="day-num">Dia 6</div>
+      <div class="day-icon" style="background:rgba(255,77,109,0.12);">📊</div>
+      <div class="day-info">
+        <div class="day-title">Criar o painel no Looker Studio — Parte 1</div>
+        <div class="day-meta">Segunda-feira · ~3h · Looker Studio</div>
+      </div>
+      <div class="day-status">
+        <div class="day-check-count" id="day6-count"></div>
+        <div class="chevron">▼</div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="day-context">
+        <strong>O Looker Studio é o Google Data Studio.</strong> É uma ferramenta gratuita do Google que lê sua planilha e transforma em gráficos e tabelas. Você vai conectar o Looker à planilha e construir o painel de comparação e priorização — a visão que a head pediu.
+      </div>
+      <div class="task-list">
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Acesse lookerstudio.google.com (com a mesma conta Google da planilha)</div>
+          </div>
+          <div class="task-tag tag-looker">Looker</div>
+        </div>
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Clique em "+ Criar" → "Relatório" → conecte ao Google Sheets</div>
+            <div class="task-hint">Selecione a planilha NPS360_BancoMestre → aba RESPOSTAS → clique em "Adicionar". Isso conecta o Looker diretamente à sua planilha.</div>
+          </div>
+          <div class="task-tag tag-looker">Looker</div>
+        </div>
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Adicione os filtros de segmentação no topo da página</div>
+            <div class="task-hint">No menu superior, clique em "Adicionar um controle" → "Lista suspensa". Adicione um filtro para cada campo: Unidade, Curso, Coordenador, Período. Coloque todos em linha no topo do painel.</div>
+          </div>
+          <div class="task-tag tag-looker">Looker</div>
+        </div>
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Adicione 4 "Cartões de pontuação" (Scorecards)</div>
+            <div class="task-hint">
+              Clique em "Adicionar um gráfico" → "Cartão de pontuação". Crie 4:<br>
+              1. NPS Médio: métrica = nota_nps (média)<br>
+              2. Total de respostas: métrica = id_resposta (contagem)<br>
+              3. % Detratores: métrica = categoria_nps filtrado em "Detrator" / total<br>
+              4. % Promotores: métrica = categoria_nps filtrado em "Promotor" / total
+            </div>
+          </div>
+          <div class="task-tag tag-looker">Looker</div>
+        </div>
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Adicione um gráfico de linha mostrando a evolução do NPS ao longo do tempo</div>
+            <div class="task-hint">Clique em "Adicionar um gráfico" → "Gráfico de linhas". Dimensão X = data_resposta (agrupado por semana). Métrica = nota_nps (média). Isso mostra se o NPS está subindo ou caindo.</div>
+          </div>
+          <div class="task-tag tag-looker">Looker</div>
+        </div>
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Salve o relatório e nomeie como "NPS 360 — Mandic"</div>
+          </div>
+          <div class="task-tag tag-looker">Looker</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIA 7 -->
+  <div class="day-card" id="day7">
+    <div class="day-header" onclick="toggleDay('day7')">
+      <div class="day-num">Dia 7</div>
+      <div class="day-icon" style="background:rgba(255,77,109,0.12);">🎯</div>
+      <div class="day-info">
+        <div class="day-title">Criar o painel — Parte 2: tabela de priorização</div>
+        <div class="day-meta">Terça-feira · ~2h · Looker Studio</div>
+      </div>
+      <div class="day-status">
+        <div class="day-check-count" id="day7-count"></div>
+        <div class="chevron">▼</div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="day-context">
+        <strong>A tabela de priorização é o coração operacional do painel.</strong> Ela responde a pergunta: "Onde devo agir primeiro?" — ranqueando unidades e cursos pelo volume de detratores. Com formatação condicional, o coordenador vê em segundos onde está o problema mais grave.
+      </div>
+      <div class="task-list">
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Abra o relatório do Looker Studio criado ontem</div>
+          </div>
+          <div class="task-tag tag-looker">Looker</div>
+        </div>
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Adicione uma tabela de priorização por unidade</div>
+            <div class="task-hint">
+              "Adicionar gráfico" → "Tabela". Configure:<br>
+              • Dimensões: Unidade, Curso<br>
+              • Métricas: nota_nps (média), id_resposta (contagem = total respostas)<br>
+              • Ordenar por: nota_nps (crescente — piores notas primeiro)<br>
+              Essa tabela mostra de forma ranqueada onde estão os piores NPS.
+            </div>
+          </div>
+          <div class="task-tag tag-looker">Looker</div>
+        </div>
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Ative a formatação condicional na coluna de NPS médio</div>
+            <div class="task-hint">Clique na coluna nota_nps na tabela → em "Estilo" no painel direito, ative "Escala de cores" → configure: vermelho para notas baixas, verde para notas altas. Isso cria o "heatmap" de priorização.</div>
+          </div>
+          <div class="task-tag tag-looker">Looker</div>
+        </div>
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Adicione uma segunda tabela: detratores pendentes de tratativa</div>
+            <div class="task-hint">
+              Nova tabela com filtro: categoria_nps = "Detrator".<br>
+              Colunas: nome_aluno, unidade, curso, nota_nps, motivo_ia, data_resposta.<br>
+              Ordenar por: data_resposta (crescente — mais antigos primeiro).<br>
+              Essa é a fila de trabalho diário do consultor CX.
+            </div>
+          </div>
+          <div class="task-tag tag-looker">Looker</div>
+        </div>
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Adicione um gráfico de pizza ou rosca com a distribuição Promotor / Neutro / Detrator</div>
+            <div class="task-hint">"Adicionar gráfico" → "Gráfico de rosca". Dimensão = categoria_nps. Métrica = contagem. Configure cores: verde para Promotor, amarelo para Neutro, vermelho para Detrator.</div>
+          </div>
+          <div class="task-tag tag-looker">Looker</div>
+        </div>
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Compartilhe o painel com a head e os coordenadores para revisão</div>
+            <div class="task-hint">Clique em "Compartilhar" no topo direito → adicione os emails. Escolha "Pode visualizar" para quem só vai ver, ou "Pode editar" para quem vai ajudar a construir.</div>
+          </div>
+          <div class="task-tag tag-looker">Looker</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIA 8 -->
+  <div class="day-card" id="day8">
+    <div class="day-header" onclick="toggleDay('day8')">
+      <div class="day-num">Dia 8</div>
+      <div class="day-icon" style="background:rgba(251,191,36,0.12);">📧</div>
+      <div class="day-info">
+        <div class="day-title">Criar o email diário consolidado das 08h</div>
+        <div class="day-meta">Quarta-feira · ~2h · Make</div>
+      </div>
+      <div class="day-status">
+        <div class="day-check-count" id="day8-count"></div>
+        <div class="chevron">▼</div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="day-context">
+        <strong>Todo dia às 08h, cada coordenador recebe um email resumindo o que aconteceu nas últimas 24h.</strong> Quantos detratores, quais os motivos, qual o caso mais urgente. Sem precisar entrar no painel — a inteligência chega na caixa de entrada.
+      </div>
+      <div class="task-list">
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Crie um novo cenário no Make (não edite o do Dia 4)</div>
+            <div class="task-hint">Clique em "+ Create a new scenario" → nomeie como "Email Diário 08h NPS360"</div>
+          </div>
+          <div class="task-tag tag-make">Make</div>
+        </div>
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Configure o agendamento para rodar todo dia às 10h55 UTC (= 07h55 BRT)</div>
+            <div class="task-hint">Clique no relógio → "At a specific time" → 10:55. O Make usa horário UTC, que é 3 horas à frente do Brasil. Então 10h55 UTC = 07h55 no Brasil. O email chega às 08h.</div>
+          </div>
+          <div class="task-tag tag-make">Make</div>
+        </div>
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Adicione um módulo Google Sheets para buscar detratores do dia anterior</div>
+            <div class="task-hint">Módulo "Google Sheets → Search Rows". Filtre por: data_resposta = ontem. Isso traz todos os detratores das últimas 24h.</div>
+          </div>
+          <div class="task-tag tag-sheets">Sheets</div>
+        </div>
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Adicione um módulo HTTP para pedir à Claude API um resumo dos casos</div>
+            <div class="task-hint">Use a mesma configuração do Dia 5, mas com um prompt diferente. Monte uma lista com os casos do dia e peça um resumo executivo com: total por motivo, caso mais urgente, e recomendação de prioridade.</div>
+          </div>
+          <div class="task-tag tag-claude">Claude</div>
+        </div>
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Adicione um módulo Gmail para enviar o email consolidado</div>
+            <div class="task-hint">
+              • Subject: [NPS 360] Resumo de ontem — {{N}} casos · {{data}}<br>
+              • Destinatários: busque na aba RESPONSAVEIS os emails únicos<br>
+              • Body: inclua o resumo gerado pela Claude + link para o painel no Looker Studio
+            </div>
+          </div>
+          <div class="task-tag tag-make">Make</div>
+        </div>
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Teste manualmente clicando em "Run once" e verifique se o email chegou correto</div>
+          </div>
+          <div class="task-tag tag-make">Make</div>
+        </div>
+      </div>
+      <div class="alert warn">
+        <div class="alert-icon">⚠️</div>
+        <div><strong>Atenção ao limite de operações do Make Free.</strong> Com dois cenários rodando (ingestão de hora em hora + email diário), você vai usar mais operações. Monitore no dashboard do Make em "Organization → Usage". Se chegar perto de 1.000 ops, reduza o polling para a cada 2 horas ou considere o upgrade para o plano Core ($9/mês).</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIA 9 -->
+  <div class="day-card" id="day9">
+    <div class="day-header" onclick="toggleDay('day9')">
+      <div class="day-num">Dia 9</div>
+      <div class="day-icon" style="background:rgba(167,139,250,0.12);">🧪</div>
+      <div class="day-info">
+        <div class="day-title">Teste completo com dados reais</div>
+        <div class="day-meta">Quinta-feira · ~3h · Todos os sistemas</div>
+      </div>
+      <div class="day-status">
+        <div class="day-check-count" id="day9-count"></div>
+        <div class="chevron">▼</div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="day-context">
+        <strong>Hoje você testa tudo junto, do começo ao fim.</strong> A ideia é simular o ciclo completo: uma resposta entra no INDECX → aparece no Sheets → aparece no painel → se for detrator, alerta é enviado. Problemas identificados agora não viram surpresa na semana de lançamento.
+      </div>
+      <div class="task-list">
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Verifique se o Sheets está recebendo dados novos a cada hora</div>
+            <div class="task-hint">Abra a planilha e olhe a coluna data_ingestao — deve ter registros das últimas horas. Se não tiver, abra o Make e verifique se o cenário de ingestão está ativo (toggle verde).</div>
+          </div>
+          <div class="task-tag tag-sheets">Sheets</div>
+        </div>
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Abra o painel no Looker Studio e confirme que os dados aparecem corretos</div>
+            <div class="task-hint">Os filtros funcionam? Os números batem com o que você sabe do INDECX? Algum gráfico está em branco ou com erro? Documente qualquer inconsistência.</div>
+          </div>
+          <div class="task-tag tag-looker">Looker</div>
+        </div>
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Force um teste de alerta: edite manualmente uma linha do Sheets com nota 4 e rode o cenário de alerta manualmente no Make</div>
+            <div class="task-hint">Isso simula um detrator chegando. O email deve chegar na caixa do coordenador responsável pela unidade dessa linha. Verifique se o motivo classificado pela IA faz sentido.</div>
+          </div>
+          <div class="task-tag tag-make">Make</div>
+        </div>
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Verifique o uso de operações no Make</div>
+            <div class="task-hint">No Make, vá em seu nome (canto superior direito) → "Organization" → "Usage". Anote quantas operações foram usadas até agora. Faça as contas: se 3 dias usaram X operações, quanto vai usar em 30 dias?</div>
+          </div>
+          <div class="task-tag tag-make">Make</div>
+        </div>
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Liste todos os problemas encontrados num documento e priorize por impacto</div>
+            <div class="task-hint">Separe em dois grupos: "Bloqueia o lançamento" (resolve amanhã) e "Melhoria futura" (resolve depois do lançamento). Não tente resolver tudo de uma vez.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIA 10 -->
+  <div class="day-card" id="day10">
+    <div class="day-header" onclick="toggleDay('day10')">
+      <div class="day-num">Dia 10</div>
+      <div class="day-icon" style="background:rgba(34,197,94,0.12);">🚀</div>
+      <div class="day-info">
+        <div class="day-title">Ajustes finais e lançamento para o time</div>
+        <div class="day-meta">Sexta-feira · ~2h · Todos os sistemas</div>
+      </div>
+      <div class="day-status">
+        <div class="day-check-count" id="day10-count"></div>
+        <div class="chevron">▼</div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="day-context">
+        <strong>Hoje é o dia de resolver os bloqueadores do teste de ontem e colocar o sistema nas mãos do time.</strong> Não tente fazer o sistema perfeito — um MVP funcionando vale mais do que um sistema completo que ainda não existe.
+      </div>
+      <div class="task-list">
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Corrija os problemas da lista "Bloqueia o lançamento" do dia anterior</div>
+          </div>
+        </div>
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Confirme que todos os coordenadores estão cadastrados na aba RESPONSAVEIS</div>
+            <div class="task-hint">Abra a aba RESPONSAVEIS e verifique: todas as unidades têm email cadastrado? Os emails estão corretos? Envie um email teste para cada um.</div>
+          </div>
+          <div class="task-tag tag-sheets">Sheets</div>
+        </div>
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Compartilhe o painel do Looker Studio com todos os usuários finais</div>
+            <div class="task-hint">Coordenadores recebem acesso de visualização. A head e o time de CX recebem acesso de edição. Envie o link com uma mensagem rápida explicando o que é cada seção do painel.</div>
+          </div>
+          <div class="task-tag tag-looker">Looker</div>
+        </div>
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Faça uma apresentação de 15 minutos para o time mostrando o sistema funcionando</div>
+            <div class="task-hint">Mostre: onde os dados estão (Sheets), como funciona o alerta (simule um detrator ao vivo se possível), e como usar o painel. Explique o que cada filtro faz.</div>
+          </div>
+        </div>
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Crie um documento simples com "O que fazer se algo parar de funcionar"</div>
+            <div class="task-hint">
+              Problemas comuns e soluções:<br>
+              • Dados parou de chegar no Sheets → abra o Make e veja se o cenário está ativo<br>
+              • Erro no Make → clique em "Run history" para ver o que deu errado<br>
+              • Painel em branco → verifique se a planilha ainda está compartilhada com o Looker<br>
+              • Token expirou → o Make renova automaticamente, mas se der erro, rode o cenário manualmente
+            </div>
+          </div>
+        </div>
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-checkbox">✓</div>
+          <div class="task-content">
+            <div class="task-text">Agende uma revisão do sistema para daqui 2 semanas</div>
+            <div class="task-hint">Após 2 semanas em produção, você vai ter dados reais para avaliar: o alerta está chegando certo? O painel está sendo usado? O limite de operações do Make está ok? Com essas respostas você decide o que escalar primeiro.</div>
+          </div>
+        </div>
+      </div>
+      <div class="alert success">
+        <div class="alert-icon">🏁</div>
+        <div><strong>MVP no ar!</strong> Em 2 semanas, sem código, sem dev interno, e com custo próximo de zero, a Mandic passou a ter um sistema próprio de inteligência de NPS — independente de qualquer ferramenta de pesquisa.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPLETE BANNER -->
+  <div class="complete-banner" id="completeBanner">
+    <h2>🎉 Todas as tarefas concluídas!</h2>
+    <p>O NPS 360 está no ar. Dados chegando, painel funcionando, alertas disparando.<br>O próximo passo é avaliar o uso após 2 semanas e decidir o que escalar primeiro.</p>
+  </div>
+
+</div>
+
+<script>
+  // ── STATE ──────────────────────────────────────────────────────────────────
+  const STORAGE_KEY = 'nps360_mvp_state';
+
+  function loadState() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch { return {}; }
+  }
+  function saveState(state) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+  }
+
+  let state = loadState();
+
+  // ── TOGGLE DAY ─────────────────────────────────────────────────────────────
+  function toggleDay(id) {
+    const card = document.getElementById(id);
+    card.classList.toggle('open');
+  }
+
+  // ── TOGGLE TASK ────────────────────────────────────────────────────────────
+  function toggleTask(el) {
+    const taskId = getTaskId(el);
+    el.classList.toggle('done');
+    state[taskId] = el.classList.contains('done');
+    saveState(state);
+    updateProgress();
+    updateDayStatus(el.closest('.day-card'));
+  }
+
+  function getTaskId(el) {
+    const card = el.closest('.day-card');
+    const tasks = Array.from(card.querySelectorAll('.task-item'));
+    return card.id + '_task' + tasks.indexOf(el);
+  }
+
+  // ── RESTORE STATE ──────────────────────────────────────────────────────────
+  function restoreState() {
+    document.querySelectorAll('.day-card').forEach(card => {
+      const tasks = card.querySelectorAll('.task-item');
+      tasks.forEach((task, i) => {
+        const key = card.id + '_task' + i;
+        if (state[key]) task.classList.add('done');
+      });
+      updateDayStatus(card);
+    });
+    updateProgress();
+  }
+
+  // ── UPDATE DAY STATUS ──────────────────────────────────────────────────────
+  function updateDayStatus(card) {
+    const tasks = card.querySelectorAll('.task-item');
+    const done = card.querySelectorAll('.task-item.done').length;
+    const total = tasks.length;
+    const countEl = document.getElementById(card.id + '-count');
+    if (countEl) {
+      countEl.textContent = total > 0 ? `${done}/${total}` : '';
+      countEl.style.color = done === total && total > 0 ? 'var(--green)' : 'var(--muted)';
+    }
+    if (done === total && total > 0) card.classList.add('completed');
+    else card.classList.remove('completed');
+  }
+
+  // ── UPDATE PROGRESS ────────────────────────────────────────────────────────
+  function updateProgress() {
+    const all = document.querySelectorAll('.task-item');
+    const done = document.querySelectorAll('.task-item.done');
+    const pct = all.length ? Math.round(done.length / all.length * 100) : 0;
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressLabel').textContent = `${done.length} / ${all.length}`;
+
+    const banner = document.getElementById('completeBanner');
+    if (done.length === all.length && all.length > 0) banner.classList.add('visible');
+    else banner.classList.remove('visible');
+  }
+
+  // ── INIT ───────────────────────────────────────────────────────────────────
+  restoreState();
+
+  // Open first day by default
+  document.getElementById('day1').classList.add('open');
+</script>
+</body>
+</html>
